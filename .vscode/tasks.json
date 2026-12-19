@@ -1,0 +1,68 @@
+{
+    // Ctrl+Shift+B = build with MSVC.  Terminal > Run Task... for the others.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build (MSVC)",
+            "type": "shell",
+            "command": "cmd /c .\\build.bat",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$msCompile"]
+        },
+        {
+            "label": "Build (g++)",
+            "type": "shell",
+            "command": "cmd /c .\\build.bat gcc",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Run Sequential",
+            "type": "shell",
+            "command": ".\\bin\\sequential.exe Data/Input/${input:image} Data/Output/sequential.png ${input:kernel}",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run OpenMP",
+            "type": "shell",
+            "command": ".\\bin\\openmp.exe Data/Input/${input:image} Data/Output/openmp.png ${input:kernel} ${input:workers}",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run MPI",
+            "type": "shell",
+            "command": "mpiexec -n ${input:workers} .\\bin\\mpi.exe Data/Input/${input:image} Data/Output/mpi.png ${input:kernel}",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Verify correctness",
+            "type": "shell",
+            "command": "python scripts/verify.py",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Benchmark (full, takes a while)",
+            "type": "shell",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\benchmark.ps1; python scripts/plot.py",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "image",
+            "type": "pickString",
+            "description": "Input image (Data/Input)",
+            "options": ["test.png", "lena.png", "galaxy.png", "photo_small.jpg", "photo_wide.jpg", "photo_tall.jpg", "photo_10mp.jpg", "large_4k.png", "large_8k.png"],
+            "default": "test.png"
+        },
+        { "id": "kernel", "type": "promptString", "description": "Kernel size (odd: 3, 5, 9, 15...)", "default": "3" },
+        { "id": "workers", "type": "promptString", "description": "Threads (OpenMP) / processes (MPI)", "default": "4" }
+    ]
+}

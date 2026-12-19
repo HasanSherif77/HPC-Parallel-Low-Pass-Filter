@@ -1,0 +1,15 @@
+Sources of the test images
+
+lena.png, test.png   - course drive (project files)
+galaxy.png           - cropped from the example image in the project description (HPC Projects Fall 2026.pdf)
+large_4k.png, large_8k.png - test.png resized 2x and 4x (scripts/make_large_images.py)
+
+Photos from Wikimedia Commons (downloaded as scaled versions):
+photo_wide.jpg  (3840 x 937)  - "Going am Wilden Kaiser Panorama 2011-01-29.jpg", Public domain
+                https://commons.wikimedia.org/wiki/File:Going_am_Wilden_Kaiser_Panorama_2011-01-29.jpg
+photo_10mp.jpg  (3840 x 2560) - "Lighthouse public domain.jpg", Public domain
+                https://commons.wikimedia.org/wiki/File:Lighthouse_public_domain.jpg
+photo_tall.jpg  (1920 x 3413) - "Boones Creek Waterfall 01.jpg", CC0
+                https://commons.wikimedia.org/wiki/File:Boones_Creek_Waterfall_01.jpg
+photo_small.jpg (960 x 720)   - "Public Market at Night.jpg", CC0
+                https://commons.wikimedia.org/wiki/File:Public_Market_at_Night.jpg
